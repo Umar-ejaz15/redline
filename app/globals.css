@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand red ─────────────────────────────────────────────── */
+  --color-red: oklch(0.62 0.24 27);
+  --color-red-bright: oklch(0.70 0.25 27);
+  --color-red-deep: oklch(0.50 0.22 27);
+
+  /* ── Dark surfaces (primary theme) ─────────────────────────── */
+  --color-ink: oklch(0.155 0.012 27);
+  --color-ink-2: oklch(0.195 0.014 27);
+  --color-ink-3: oklch(0.245 0.016 27);
+  --color-line: oklch(0.32 0.018 27);
+
+  /* ── Light contrast surfaces (sparingly) ───────────────────── */
+  --color-bone: oklch(0.965 0.004 27);
+  --color-mist: oklch(0.93 0.006 27);
+  --color-line-light: oklch(0.86 0.006 27);
+
+  /* ── Text ──────────────────────────────────────────────────── */
+  --color-fg: oklch(0.96 0.005 27);
+  --color-fg-dim: oklch(0.74 0.012 27);
+  --color-fg-mute: oklch(0.56 0.014 27);
+  --color-graphite: oklch(0.42 0.02 27);
+
+  /* ── Status (pair color + word, never color alone) ─────────── */
+  --color-go: oklch(0.70 0.17 150);
+  --color-warn: oklch(0.75 0.16 75);
+
+  /* ── Fonts ─────────────────────────────────────────────────── */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* ── Overlay (gradient scrims over 3D / images) ────────────── */
+  --color-overlay: oklch(0.155 0.012 27 / 0.62);
+  --color-overlay-soft: oklch(0.155 0.012 27 / 0.25);
+}
+
+/* ── Light theme overrides ──────────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-ink: oklch(0.985 0.003 27);
+  --color-ink-2: oklch(0.965 0.004 27);
+  --color-ink-3: oklch(0.94 0.005 27);
+  --color-line: oklch(0.86 0.008 27);
+
+  --color-bone: oklch(0.985 0.003 27);
+  --color-mist: oklch(0.96 0.004 27);
+  --color-line-light: oklch(0.82 0.008 27);
+
+  --color-fg: oklch(0.16 0.012 27);
+  --color-fg-dim: oklch(0.42 0.015 27);
+  --color-fg-mute: oklch(0.56 0.012 27);
+  --color-graphite: oklch(0.30 0.015 27);
+
+  --color-overlay: oklch(0.97 0.003 27 / 0.58);
+  --color-overlay-soft: oklch(0.97 0.003 27 / 0.2);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-red); color: white; }
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 5px;
+  border: 2px solid var(--color-ink);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-red-deep); }
+
+/* ── Focus ring (visible against dark) ─────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* ── Type defaults ─────────────────────────────────────────── */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* ── Easing + motion utilities ─────────────────────────────── */
+.transition-fast { transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.transition-base { transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.transition-mota { transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-reveal { animation: reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-scale-up { animation: scaleUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-left { animation: slideInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Redline sweep — the hero signature */
+@keyframes redlineSweep {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.animate-redline { animation: redlineSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 38s linear infinite; will-change: transform; }
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* Pulse — live dot */
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.62 0.24 27 / 0.6); }
+  50%      { box-shadow: 0 0 0 6px oklch(0.62 0.24 27 / 0); }
+}
+.animate-live { animation: livePulse 2s ease-out infinite; }
+
+/* ── Hover zoom (image containers) ─────────────────────────── */
+.hover-zoom { overflow: hidden; }
+.hover-zoom > * { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.hover-zoom:hover > * { transform: scale(1.04); }
+
+/* ── Skeleton shimmer ──────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-3) 0%,
+    var(--color-ink-2) 30%,
+    var(--color-ink-3) 60%,
+    var(--color-ink-3) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ── Subtle technical grid (page backdrop) ──────────────────── */
+.grid-backdrop {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 70%);
+          mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 70%);
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee { animation: none; }
+  .hover-zoom > * { transition: none; }
+}
